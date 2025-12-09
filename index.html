@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Break-Time Bakery</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* --------- RESET --------- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      background: #fffaf5;
+      color: #2d2a2a;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    :root {
+      --primary: #ff7b7b;
+      --primary-dark: #e06363;
+      --secondary: #ffd9a0;
+      --bg-light: #fff6ee;
+      --text-dark: #2b2222;
+      --shadow-soft: 0 12px 30px rgba(0, 0, 0, 0.06);
+      --radius-large: 24px;
+      --radius-medium: 16px;
+      --max-width: 1100px;
+    }
+
+    /* --------- LAYOUT --------- */
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 4rem 0;
+    }
+
+    @media (min-width: 1024px) {
+      section {
+        padding: 5rem 0;
+      }
+    }
+
+    /* --------- HEADER / NAV --------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 250, 245, 0.9);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--text-dark);
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #ffe7ed, #ff9e9e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 15px rgba(255, 123, 123, 0.35);
+      font-size: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 0.2rem;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      background: linear-gradient(120deg, var(--primary), var(--secondary));
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 7px 18px rgba(255, 123, 123, 0.45);
+      border: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(255, 123, 123, 0.6);
+    }
+
+    .nav-cta:active {
+      transform: translateY(0);
+      box-shadow: 0 5px 12px rgba(255, 123, 123, 0.35);
+    }
+
+    /* Mobile nav button */
+    .nav-toggle {
+      display: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: none;
+      background: #fff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      border-radius: 999px;
+      background: #333;
+      position: relative;
+    }
+
+    .nav-toggle span::before,
+    .nav-toggle span::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 18px;
+      height: 2px;
+      border-radius: 999px;
+      background: #333;
+      transition: transform 0.2s ease, opacity 0.2s ease, top 0.2s ease,
+        bottom 0.2s ease;
+    }
+
+    .nav-toggle span::before {
+      top: -5px;
+    }
+
+    .nav-toggle span::after {
+      bottom: -5px;
+    }
+
+    .nav-toggle.active span {
+      background: transparent;
+    }
+
+    .nav-toggle.active span::before {
+      top: 0;
+      transform: rotate(45deg);
+    }
+
+    .nav-toggle.active span::after {
+      bottom: 0;
+      transform: rotate(-45deg);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        position: absolute;
+        top: 56px;
+        right: 1.5rem;
+        background: #fff;
+        border-radius: 18px;
+        padding: 0.7rem 1.2rem;
+        box-shadow: var(--shadow-soft);
+        flex-direction: column;
+        align-items: flex-start;
+        min-width: 170px;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-6px);
+        transition: opacity 0.2s ease, transform 0.2s ease;
+      }
+
+      .nav-links.open {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      .nav-cta {
+        width: 100%;
+        text-align: center;
+      }
+
+      .nav-toggle {
+        display: flex;
+      }
+    }
+
+    @media (min-width: 769px) {
+      .nav-toggle {
+        display: none;
+      }
+    }
+
+    /* --------- HERO --------- */
+    .hero {
+      padding-top: 3rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1.1fr 1fr;
+      }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(255, 123, 123, 0.08);
+      border: 1px solid rgba(255, 123, 123, 0.2);
+      font-size: 0.75rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--primary);
+    }
+
+    .hero-title {
+      font-size: 2.1rem;
+      line-height: 1.15;
+      margin-bottom: 0.8rem;
+      color: var(--text-dark);
+    }
+
+    @media (min-width: 768px) {
+      .hero-title {
+        font-size: 2.6rem;
+      }
+    }
+
+    .hero-title span {
+      background: linear-gradient(120deg, var(--primary), #ffb86b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 0.97rem;
+      max-width: 520px;
+      color: #665757;
+      margin-bottom: 1.7rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-primary {
+      padding: 0.8rem 1.4rem;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(120deg, var(--primary), var(--secondary));
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      box-shadow: 0 12px 30px rgba(255, 123, 123, 0.6);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 36px rgba(255, 123, 123, 0.7);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+      box-shadow: 0 8px 18px rgba(255, 123, 123, 0.5);
+    }
+
+    .btn-ghost {
+      padding: 0.8rem 1.3rem;
+      border-radius: 999px;
+      border: 1px solid rgba(92, 74, 74, 0.2);
+      background: rgba(255, 255, 255, 0.7);
+      color: #4a3d3d;
+      font-weight: 500;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      backdrop-filter: blur(10px);
+      transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.18s ease;
+    }
+
+    .btn-ghost:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.06);
+    }
+
+    .btn-icon {
+      font-size: 1.1rem;
+    }
+
+    .hero-note {
+      font-size: 0.82rem;
+      color: #827272;
+    }
+
+    .hero-note strong {
+      color: var(--primary-dark);
+    }
+
+    .hero-card {
+      position: relative;
+      padding: 1.5rem;
+      border-radius: var(--radius-large);
+      background: radial-gradient(circle at 0% 0%, #ffe3ec, #fffaf5);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .hero-tagline {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.4rem;
+      color: #4c3636;
+    }
+
+    .hero-image-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+      margin-top: 1rem;
+    }
+
+    .hero-pic {
+      border-radius: 18px;
+      background: #fff;
+      padding: 0.8rem;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+      font-size: 0.8rem;
+    }
+
+    .hero-pic-label {
+      font-weight: 500;
+      margin-bottom: 0.2rem;
+    }
+
+    .hero-pic-desc {
+      font-size: 0.75rem;
+      color: #7d6363;
+    }
+
+    .hero-badge-floating {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      padding: 0.5rem 0.7rem;
+      border-radius: 999px;
+      background: #fff;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .hero-badge-floating span {
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    .hero-pill {
+      position: absolute;
+      bottom: -10px;
+      left: 14%;
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle at 30% 0%, #fff, var(--secondary));
+      border-radius: 55% 45% 55% 45%;
+      opacity: 0.35;
+      transform: rotate(-10deg);
+    }
+
+    /* --------- SECTION TITLES --------- */
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.2rem;
+    }
+
+    .section-eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.7rem;
+      color: #a78989;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      margin-bottom: 0.3rem;
+      color: var(--text-dark);
+    }
+
+    .section-subtitle {
+      font-size: 0.95rem;
+      color: #7a6868;
+      max-width: 520px;
+      margin: 0.3rem auto 0;
+    }
+
+    /* --------- FEATURES (WHY STUDENTS LOVE IT) --------- */
+    .features-grid {
+      display: grid;
+      gap: 1.4rem;
+    }
+
+    @media (min-width: 800px) {
+      .features-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .feature-card {
+      background: #ffffff;
+      padding: 1.3rem 1.2rem;
+      border-radius: var(--radius-medium);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: #4b3737;
+    }
+
+    .feature-chip {
+      display: inline-flex;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(255, 123, 123, 0.09);
+      font-size: 0.7rem;
+      color: #b06262;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-text {
+      font-size: 0.85rem;
+      color: #766767;
+    }
+
+    .feature-corner {
+      position: absolute;
+      right: -16px;
+      top: -18px;
+      width: 50px;
+      height: 50px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 20% 20%, #ffe5ec, #ffb585);
+      opacity: 0.4;
+    }
+
+    /* --------- ZONES (DIY / STUDY / LOUNGE) --------- */
+    .zones {
+      background: var(--bg-light);
+    }
+
+    .zones-grid {
+      display: grid;
+      gap: 2rem;
+    }
+
+    @media (min-width: 900px) {
+      .zones-grid {
+        grid-template-columns: 1.2fr 1fr;
+      }
+    }
+
+    .zones-list {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .zone-item {
+      background: #fff;
+      border-radius: 18px;
+      padding: 1.1rem 1rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.7rem 1rem;
+      align-items: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .zone-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: rgba(255, 123, 123, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .zone-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #4b3636;
+    }
+
+    .zone-sub {
+      font-size: 0.8rem;
+      color: #8a7777;
+    }
+
+    .zone-meta {
+      font-size: 0.75rem;
+      color: #b19595;
+    }
+
+    .zones-card {
+      background: linear-gradient(145deg, #ffdee6, #ffe7cb);
+      border-radius: var(--radius-large);
+      padding: 1.6rem 1.4rem;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .zones-card-title {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .zones-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+    }
+
+    .zones-chip {
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .zones-card-note {
+      font-size: 0.8rem;
+    }
+
+    .zones-card-note strong {
+      font-weight: 600;
+    }
+
+    .zones-card-hours {
+      font-size: 0.78rem;
+    }
+
+    .zones-card-bubble {
+      position: absolute;
+      bottom: -24px;
+      right: -16px;
+      width: 130px;
+      height: 130px;
+      border-radius: 60% 40% 60% 40%;
+      background: radial-gradient(circle at 30% 0%, #fff, rgba(255, 138, 92, 0.8));
+      opacity: 0.4;
+    }
+
+    /* --------- MENU HIGHLIGHTS --------- */
+    .menu-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 800px) {
+      .menu-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .menu-card {
+      background: #fff;
+      border-radius: var(--radius-medium);
+      box-shadow: var(--shadow-soft);
+      padding: 1.2rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .menu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.6rem;
+    }
+
+    .menu-name {
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    .menu-price {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .menu-tagline {
+      font-size: 0.8rem;
+      color: #a18484;
+    }
+
+    .menu-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      font-size: 0.7rem;
+    }
+
+    .menu-badge {
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(255, 123, 123, 0.08);
+      color: #b96565;
+    }
+
+    /* --------- LOCATION / HOURS / CONTACT --------- */
+    .location {
+      background: #fff;
+    }
+
+    .location-grid {
+      display: grid;
+      gap: 2rem;
+    }
+
+    @media (min-width: 900px) {
+      .location-grid {
+        grid-template-columns: 1.05fr 1fr;
+      }
+    }
+
+    .card {
+      background: #fff;
+      border-radius: var(--radius-medium);
+      box-shadow: var(--shadow-soft);
+      padding: 1.4rem 1.3rem;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+
+    .card-row {
+      display: flex;
+      gap: 0.8rem;
+      align-items: flex-start;
+      margin-bottom: 0.6rem;
+    }
+
+    .card-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #a07d7d;
+      width: 90px;
+    }
+
+    .card-value {
+      font-size: 0.85rem;
+    }
+
+    .hours-list {
+      margin-top: 0.4rem;
+      font-size: 0.85rem;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.2rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(255, 123, 123, 0.08);
+      font-size: 0.72rem;
+      margin-top: 0.4rem;
+      color: #b46464;
+    }
+
+    /* Contact form */
+    .form {
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      font-size: 0.83rem;
+    }
+
+    .form-field label {
+      font-weight: 500;
+      color: #7d6363;
+    }
+
+    .form-field input,
+    .form-field textarea {
+      border-radius: 12px;
+      border: 1px solid rgba(0, 0, 0, 0.07);
+      padding: 0.55rem 0.75rem;
+      font-family: inherit;
+      font-size: 0.85rem;
+      outline: none;
+      background: #fffdf9;
+      resize: vertical;
+      min-height: 40px;
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus {
+      border-color: rgba(255, 123, 123, 0.8);
+      box-shadow: 0 0 0 1px rgba(255, 123, 123, 0.3);
+      background: #ffffff;
+    }
+
+    .form-note {
+      font-size: 0.74rem;
+      color: #a38484;
+    }
+
+    .form button {
+      margin-top: 0.4rem;
+      justify-self: flex-start;
+    }
+
+    /* --------- FOOTER --------- */
+    footer {
+      padding: 2rem 0 1.5rem;
+      font-size: 0.78rem;
+      color: #a18484;
+    }
+
+    .footer-inner {
+      border-top: 1px solid rgba(0, 0, 0, 0.03);
+      padding-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .footer-links a {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+    }
+
+    /* --------- UTILS --------- */
+    .highlight {
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="container nav">
+      <div class="logo">
+        <div class="logo-icon">🥐</div>
+        <span>Break-Time Bakery</span>
+      </div>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#zones">Study & DIY</a>
+        <a href="#menu">Menu</a>
+        <a href="#location">Location</a>
+        <button class="nav-cta" onclick="scrollToSection('location')">
+          Book a Group Table
+        </button>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <!-- Left -->
+      <div>
+        <div class="badge">
+          <div class="badge-dot"></div>
+          <span>Study · Chill · Freshly Baked</span>
+        </div>
+        <h1 class="hero-title">
+          Your break between classes,<br />
+          <span>fresh from the oven.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Break-Time Bakery is a cozy café + study space just minutes from WKU.
+          Grab a croissant, finish a group project, or try our DIY baking sessions
+          with your friends.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="scrollToSection('menu')">
+            See Signature Menu
+          </button>
+          <button class="btn-ghost" onclick="scrollToSection('zones')">
+            <span class="btn-icon">📚</span>
+            Explore Study Zones
+          </button>
+        </div>
+
+        <p class="hero-note">
+          <strong>Student-friendly:</strong> free Wi-Fi, plenty of outlets,
+          no minimum spending for weekday study sessions.
+        </p>
+      </div>
+
+      <!-- Right -->
+      <div class="hero-card">
+        <div class="hero-badge-floating">
+          WKU Students <span>10% off</span> with ID
+        </div>
+        <p class="hero-tagline">
+          “A quiet corner to recharge, surrounded by good coffee and warm bread.”
+        </p>
+        <div class="hero-image-grid">
+          <div class="hero-pic">
+            <div class="hero-pic-label">Group Study Tables</div>
+            <div class="hero-pic-desc">
+              Soft lighting, 4-6 seat tables, whiteboard and USB outlets for
+              your COMM & MGS projects.
+            </div>
+          </div>
+          <div class="hero-pic">
+            <div class="hero-pic-label">DIY Baking Corner</div>
+            <div class="hero-pic-desc">
+              Weekend workshops where you design cupcakes, cookies, and small
+              celebration cakes.
+            </div>
+          </div>
+        </div>
+        <div class="hero-pill"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT / WHY STUDENTS LOVE IT -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">About Us</p>
+        <h2 class="section-title">Designed for busy university life</h2>
+        <p class="section-subtitle">
+          Break-Time Bakery was created by students, for students. We combine a
+          professional coffee & bakery bar with spaces where you can focus, meet
+          your group, or just rest between classes.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="feature-corner"></div>
+          <div class="feature-chip">For solo study</div>
+          <h3 class="feature-tag">Quiet Study Nooks</h3>
+          <p class="feature-text">
+            Individual seats with power outlets, soft background music, and
+            time-limit free sitting on weekdays. Perfect for revising for
+            midterms or catching up on readings.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-corner"></div>
+          <div class="feature-chip">For group projects</div>
+          <h3 class="feature-tag">Group Tables & Screen</h3>
+          <p class="feature-text">
+            Reserve a table for 4-6 people, connect your laptop to our screen,
+            and run through slides for COMM presentations or MGS group pitches.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-corner"></div>
+          <div class="feature-chip">For real breaks</div>
+          <h3 class="feature-tag">Comfort Food & Coffee</h3>
+          <p class="feature-text">
+            From buttery croissants to iced lattes and seasonal drinks, our menu
+            is built around what students actually order during exam weeks.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ZONES: DIY / STUDY / LOUNGE -->
+  <section id="zones" class="zones">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Spaces</p>
+        <h2 class="section-title">Three zones, one cozy bakery</h2>
+        <p class="section-subtitle">
+          Choose how you want to spend your break: focused study, casual group
+          discussion, or hands-on baking fun.
+        </p>
+      </div>
+
+      <div class="zones-grid">
+        <!-- List of zones -->
+        <div class="zones-list">
+          <div class="zone-item">
+            <div class="zone-icon">🥐</div>
+            <div>
+              <div class="zone-title">DIY Baking Studio</div>
+              <div class="zone-sub">
+                Book a 90-minute session for cupcakes, cookies, or mini cakes.
+                We provide ingredients, tools, and simple guidance.
+              </div>
+              <div class="zone-meta">
+                • Best for birthdays / celebrations · Max 6 people per session
+              </div>
+            </div>
+          </div>
+
+          <div class="zone-item">
+            <div class="zone-icon">📚</div>
+            <div>
+              <div class="zone-title">Study Zone</div>
+              <div class="zone-sub">
+                Quiet tables with charging outlets and stable Wi-Fi. Light
+                background music so you can stay focused.
+              </div>
+              <div class="zone-meta">
+                • No time limit on weekdays with one drink or pastry
+              </div>
+            </div>
+          </div>
+
+          <div class="zone-item">
+            <div class="zone-icon">💬</div>
+            <div>
+              <div class="zone-title">Collab & Lounge Area</div>
+              <div class="zone-sub">
+                Sofas, bigger tables, and a slightly livelier vibe for
+                brainstorming and casual meetups.
+              </div>
+              <div class="zone-meta">
+                • Ideal for COMM / MKT project discussions and club meetings
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Highlight card -->
+        <aside class="zones-card">
+          <div class="zones-card-bubble"></div>
+          <h3 class="zones-card-title">Student specials & booking</h3>
+          <p class="zones-card-note">
+            <strong>DIY sessions:</strong> available Friday evenings and
+            weekends. WKU students get a discount with valid student ID.
+          </p>
+          <div class="zones-chip-row">
+            <span class="zones-chip">DIY baking from ¥69 / person</span>
+            <span class="zones-chip">Group table booking: free</span>
+            <span class="zones-chip">Projector & screen available</span>
+          </div>
+          <p class="zones-card-hours">
+            To book: send us a message below or talk to our staff at the
+            counter. Walk-ins are welcome when there is free space.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU HIGHLIGHTS -->
+  <section id="menu">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Menu Highlights</p>
+        <h2 class="section-title">Baked fresh for your break</h2>
+        <p class="section-subtitle">
+          A short list of our most popular items with students. You can expand or
+          change these names to match your actual menu for the project.
+        </p>
+      </div>
+
+      <div class="menu-grid">
+        <article class="menu-card">
+          <div class="menu-header">
+            <h3 class="menu-name">Study Fuel Croissant Set</h3>
+            <span class="menu-price">¥28</span>
+          </div>
+          <p class="menu-tagline">
+            Classic butter croissant + any hot coffee or tea.
+          </p>
+          <div class="menu-badge-row">
+            <span class="menu-badge">Most popular</span>
+            <span class="menu-badge">Perfect for morning classes</span>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-header">
+            <h3 class="menu-name">Group Project Pitch Board</h3>
+            <span class="menu-price">¥78</span>
+          </div>
+          <p class="menu-tagline">
+            Sharing plate with mini sandwiches, potato wedges, and small sweets
+            for 3–4 people.
+          </p>
+          <div class="menu-badge-row">
+            <span class="menu-badge">For group work</span>
+            <span class="menu-badge">Good for long meetings</span>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-header">
+            <h3 class="menu-name">Exam Week Iced Latte</h3>
+            <span class="menu-price">¥22</span>
+          </div>
+          <p class="menu-tagline">
+            Strong espresso, milk, and a little sweetness to help you survive
+            revision week.
+          </p>
+          <div class="menu-badge-row">
+            <span class="menu-badge">Add extra shot +¥3</span>
+            <span class="menu-badge">Decaf available</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION / HOURS / CONTACT -->
+  <section id="location" class="location">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Visit Us</p>
+        <h2 class="section-title">Where & when to find us</h2>
+        <p class="section-subtitle">
+          This is a sample location near Wenzhou-Kean University. For your
+          proposal, adjust the address and opening hours to match your business
+          plan.
+        </p>
+      </div>
+
+      <div class="location-grid">
+        <!-- Info card -->
+        <div class="card">
+          <h3 class="card-title">Location & Hours</h3>
+
+          <div class="card-row">
+            <div class="card-label">Address</div>
+            <div class="card-value">
+              Near Wenzhou-Kean University<br />
+              Ouhai District, Wenzhou
+            </div>
+          </div>
+
+          <div class="card-row">
+            <div class="card-label">How to get here</div>
+            <div class="card-value">
+              5–8 minutes walk from campus main gate. On the same street as
+              local restaurants and convenience stores.
+            </div>
+          </div>
+
+          <div class="card-row">
+            <div class="card-label">Hours</div>
+            <div class="card-value">
+              <div class="hours-list">
+                <div class="hours-row">
+                  <span>Mon – Thu</span>
+                  <span>8:00 – 22:00</span>
+                </div>
+                <div class="hours-row">
+                  <span>Fri</span>
+                  <span>8:00 – 23:00</span>
+                </div>
+                <div class="hours-row">
+                  <span>Sat – Sun</span>
+                  <span>10:00 – 23:00</span>
+                </div>
+              </div>
+              <span class="pill">DIY baking sessions on Fri evening & weekends</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact / booking form -->
+        <div class="card">
+          <h3 class="card-title">Book a table or DIY session</h3>
+          <p class="form-note">
+            This form is for demonstration. On a real website you would connect
+            it to email or a booking system.
+          </p>
+
+          <form class="form" onsubmit="handleForm(event)">
+            <div class="form-field">
+              <label for="name">Name</label>
+              <input id="name" type="text" placeholder="Your name" required />
+            </div>
+            <div class="form-field">
+              <label for="email">Email</label>
+              <input
+                id="email"
+                type="email"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+            <div class="form-field">
+              <label for="type">What are you booking?</label>
+              <input
+                id="type"
+                type="text"
+                placeholder="Group table / DIY baking / other"
+                required
+              />
+            </div>
+            <div class="form-field">
+              <label for="message">Message</label>
+              <textarea
+                id="message"
+                rows="3"
+                placeholder="Tell us your preferred date, time and number of people."
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary">
+              Send request (demo)
+            </button>
+            <p class="form-note" id="formResult"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Break-Time Bakery · Concept website for class project.</span>
+      <div class="footer-links">
+        <a href="#top">Back to top</a>
+        <a href="#about">About</a>
+        <a href="#zones">Study & DIY</a>
+        <a href="#menu">Menu</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const navToggle = document.getElementById("navToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    navToggle.addEventListener("click", () => {
+      navToggle.classList.toggle("active");
+      navLinks.classList.toggle("open");
+    });
+
+    // Smooth scroll helper
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const headerHeight = document.querySelector("header").offsetHeight;
+      const elementTop = el.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({
+        top: elementTop - headerHeight - 10,
+        behavior: "smooth"
+      });
+      // close mobile nav
+      navToggle.classList.remove("active");
+      navLinks.classList.remove("open");
+    }
+
+    // Demo form handler
+    function handleForm(event) {
+      event.preventDefault();
+      const result = document.getElementById("formResult");
+      result.textContent =
+        "Thank you! This is a demo form for the Break-Time Bakery project.";
+    }
+
+    // Set year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
